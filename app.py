@@ -2,8 +2,6 @@ import streamlit as st
 import pandas as pd
 
 
-
-# Read dataset
 df = pd.read_csv("SampleSuperstore.csv", encoding="latin1")
 
 
@@ -19,7 +17,7 @@ category = st.sidebar.selectbox(
     ["All"] + list(df["Category"].unique())
 )
 
-# Apply Filter
+
 if category != "All":
     filtered_df = df[df["Category"] == category]
 else:
@@ -30,11 +28,8 @@ else:
 
 
 
-
-# Title
 st.title("E-Commerce Sales Dashboard")
 
-# Metrics
 col1, col2, col3 = st.columns(3)
 
 with col1:
@@ -69,9 +64,6 @@ fig, ax = plt.subplots(figsize=(10,5))
 top_products.plot(kind="barh", ax=ax)
 
 st.pyplot(fig)
-
-
-
 
 
 st.dataframe(df)        
